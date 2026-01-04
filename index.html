@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>James Lain</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            background: linear-gradient(135deg, #0a3d62, #ffffff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .contenedor {
+            background: rgba(255, 255, 255, 0.9);
+            width: 400px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h1 {
+            color: #0a3d62;
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn-login {
+            background: #0a3d62;
+            color: white;
+            width: 100%;
+        }
+
+        .btn-si {
+            background: #1e90ff;
+            color: white;
+        }
+
+        .btn-no {
+            background: #b0c4de;
+            color: #0a3d62;
+        }
+
+        .mensaje {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #0a3d62;
+            font-weight: bold;
+        }
+
+        .romantico {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenedor" id="login">
+    <h1>James Lain</h1>
+
+    <input type="text" id="usuario" placeholder="Usuario">
+    <input type="password" id="contrasena" placeholder="Contraseña">
+
+    <button class="btn-login" onclick="ingresar()">Ingresar</button>
+</div>
+
+<div class="contenedor" id="pregunta" style="display:none;">
+    <h1>James Lain</h1>
+
+    <p class="romantico">
+        Quiero que este 2026 estemos juntos,<br>
+        así que… ¿quieres trabajar en ese futuro juntos?
+    </p>
+
+    <button class="btn-si" onclick="respuestaSi()">Sí</button>
+    <button class="btn-no" onclick="respuestaNo()">No</button>
+
+    <div class="mensaje" id="mensaje"></div>
+</div>
+
+<script>
+    function ingresar() {
+        const user = document.getElementById("usuario").value;
+        const pass = document.getElementById("contrasena").value;
+
+        if (user === "admin" && pass === "1234") {
+            document.getElementById("login").style.display = "none";
+            document.getElementById("pregunta").style.display = "block";
+        } else {
+            alert("Usuario o contraseña incorrectos");
+        }
+    }
+
+    function respuestaSi() {
+        document.getElementById("mensaje").innerText =
+            "💙 Felicidades, estás en el tren de mil aventuras 💙";
+    }
+
+    function respuestaNo() {
+        document.getElementById("mensaje").innerText =
+            "🌙 Se tenía que intentar, gracias por la honestidad 🌙";
+    }
+</script>
+
+</body>
+</html>
